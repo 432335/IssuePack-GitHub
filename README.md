@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/cover.png" alt="GitHub AI Context Packer：将 Issue 和 Pull Request 合并为 Markdown" width="100%">
+  <img src="./cover.png" alt="GitHub AI Context Packer：将 Issue 和 Pull Request 合并为 Markdown" width="100%">
 </p>
 
 <h1 align="center">GitHub AI Context Packer</h1>
