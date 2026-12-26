@@ -1,37 +1,59 @@
-# GitHub AI Context Packer
+<p align="center">
+  <img src="./assets/cover.png" alt="GitHub AI Context Packer：将 Issue 和 Pull Request 合并为 Markdown" width="100%">
+</p>
 
-**把 GitHub 上的一条讨论，或跨页选中的多条讨论，整理成一份可复制、可下载的 Markdown。**
+<h1 align="center">GitHub AI Context Packer</h1>
 
-`v1.0.0` · Microsoft Edge / Chrome · Manifest V3 · 无需构建
+<p align="center">
+  <strong>从 GitHub 讨论到 AI 上下文，不用逐条复制。</strong><br>
+  在侧边栏选中一条或多条 Issue / PR，预览、复制或下载完整的 Markdown。
+</p>
 
-[快速安装](#快速安装) · [使用指南](#使用指南) · [输出示例](#输出示例) · [隐私与权限](#隐私与权限) · [常见问题](#常见问题) · [开发与验收](#开发与验收)
+<p align="center">
+  <code>v1.0.0</code> · <code>Edge / Chrome</code> · <code>Manifest V3</code> · <code>本地处理</code>
+</p>
+
+<p align="center">
+  <a href="#快速安装">快速安装</a> ·
+  <a href="#使用指南">使用指南</a> ·
+  <a href="#输出示例">输出示例</a> ·
+  <a href="#隐私与权限">隐私与权限</a> ·
+  <a href="#常见问题">常见问题</a> ·
+  <a href="#开发与验收">开发与验收</a>
+</p>
+
+---
+
+**排查一个 Bug，要把原始报告、复现步骤和修复讨论一起发给 AI？** 在仓库的 Issues 列表中勾选相关条目，扩展会依次读取正文和已加载的评论，提取代码块和关联链接，合并成一份带来源的 Markdown。
 
 ## 快速安装
 
-1. 解压 `GitHub-AI-Context-Packer-1.0.0.zip`。如果已有项目源码，直接使用项目目录即可。
-2. 在 Edge 打开 `edge://extensions`，开启 **开发人员模式**，点击 **加载解压缩的扩展**。
-3. 选择**直接包含 `manifest.json` 的文件夹**。不要选择 ZIP 文件或里面的 `icons` 子目录。
-4. 打开 GitHub 的 Issue 或 Pull Request，点击工具栏的扩展图标。没看到图标时，从 **扩展** 菜单中找到 GitHub AI Context Packer 并固定到工具栏。
+不需要 Node.js、依赖安装或构建。用浏览器直接加载项目目录即可。
 
-Chrome 用户请打开 `chrome://extensions`，其余步骤相同。需要支持 `chrome.sidePanel.open` 的浏览器版本，例如 Chrome 116 或更高版本。
+1. **准备文件**：解压 `GitHub-AI-Context-Packer-1.0.0.zip`，或从 GitHub 选择 **Code → Download ZIP** 并解压。
+2. **加载扩展**：打开 `edge://extensions`（Chrome 使用 `chrome://extensions`），开启 **开发人员模式**，点击 **加载解压缩的扩展**。
+3. **选择目录**：选择直接包含 `manifest.json` 的文件夹。
+4. **开始使用**：打开 GitHub 的 Issue 或 PR，点击工具栏上的扩展图标。找不到图标时，打开浏览器的 **扩展** 菜单并固定它。
+
+> [!TIP]
+> 需要支持 `chrome.sidePanel.open` 的浏览器，例如 Chrome 116 或更高版本。安装后无需额外登录，扩展使用当前浏览器的 GitHub 会话。
 
 ## 使用指南
 
-| 想做什么 | 从哪里开始 | 在侧边栏操作 |
+| 页面 | 示例路径 | 点击扩展图标后 |
 | --- | --- | --- |
-| 复制一条讨论 | `/owner/repo/issues/123` 或 `/owner/repo/pull/123` | 核对预览 → **复制为 AI 上下文** |
-| 合并多条讨论 | 仓库的 `/issues` 或 `/pulls` 列表 | 勾选条目 → **抓取所选正文和评论** |
-| 跨页挑选 | 同一仓库的列表 | 选择 **后续页数** → **加载后续页** |
-| 保存 Markdown | 任意成功的预览 | **下载 .md** |
-| 保存附件和图片 | 详情预览或批量选择页 | 勾选 **自动下载附件和图片（按标题命名）** |
+| Issue 详情 | `/owner/repo/issues/123` | 自动生成预览 |
+| PR 详情 | `/owner/repo/pull/42` | 自动生成预览 |
+| 仓库列表 | `/owner/repo/issues` 或 `/owner/repo/pulls` | 显示可勾选的条目 |
 
-### 单条抓取
+### 01 · 复制单条讨论
 
-点击扩展图标后，侧边栏自动读取当前详情页。顶部显示状态，底部显示字符数和评论数。复制与下载使用同一份预览文本。
+在详情页点击扩展图标，核对预览中的标题、正文和评论数。点击 **复制为 AI 上下文** 粘贴到聊天窗口，或点击 **下载 .md** 保存同一份文本。
 
-> **想多抓一些评论？** 先在 GitHub 手动展开 **Load more**，再点击 **重新抓取**。扩展只读取已加载的评论，不会自动展开折叠讨论。切换标签页也不会自动替换预览。
+> [!NOTE]
+> 只读取已加载的评论。需要更多内容时，先在 GitHub 手动展开 **Load more**，再点击 **重新抓取**。切换标签页不会自动替换预览。
 
-### 批量抓取与分页
+### 02 · 跨页合并多条讨论
 
 1. 在仓库的 **Issues** 或 **Pull requests** 列表页点击扩展图标。
 2. 如需跨页，选择后续 **1、2、3、5 或 10 页**，点击 **加载后续页**。例如当前页再加载 2 页，最多得到 3 页。
@@ -41,7 +63,7 @@ Chrome 用户请打开 `chrome://extensions`，其余步骤相同。需要支持
 
 分页沿用 GitHub 的下一页链接，保留当前筛选和排序。到达末页、找不到下一页链接或遇到重复链接时停止。点击 **停止并返回选择** 后不会开始下一条，当前请求仍会完成或超时。
 
-### 附件和图片
+### 03 · 按标题保存附件和图片
 
 **默认关闭，仅在当前侧边栏会话内生效。** 在单条预览中勾选后立即提交下载；在列表中预先勾选，则在批量抓取完成后提交。
 
@@ -52,9 +74,15 @@ Chrome 用户请打开 `chrome://extensions`，其余步骤相同。需要支持
 
 ## 输出示例
 
-单条文件名示例：`owner-repo-issue-123.md`、`owner-repo-pr-42.md`。批量文件名示例：`owner-repo-issue-batch-3.md`，末尾数字为成功抓取的条数。
+| 导出内容 | 文件名示例 |
+| --- | --- |
+| 单条 Issue | `owner-repo-issue-123.md` |
+| 单条 PR | `owner-repo-pr-42.md` |
+| 批量合并，成功抓取 3 条 | `owner-repo-issue-batch-3.md` |
 
-示例预览：
+<details>
+<summary><strong>展开查看完整 Markdown 示例</strong></summary>
+
 
 ````markdown
 # Issue: 登录后页面空白
@@ -75,7 +103,9 @@ Chrome 用户请打开 `chrome://extensions`，其余步骤相同。需要支持
 
 ### @bob · 2026-01-01T09:00:00Z
 
-在控制台检查当前路径。
+在控制台检查当前路径：
+
+console.log(location.pathname);
 
 ## Referenced Code
 
@@ -87,6 +117,8 @@ console.log(location.pathname);
 
 - #120 https://github.com/owner/repo/issues/120
 ````
+
+</details>
 
 正文和评论使用页面文本，不还原原始 Markdown。代码块单独汇总，尽量识别语言。引用按仓库和编号去重；纯文本 `#120` 没有明确链接时只保留编号，不猜测类型。
 
@@ -101,7 +133,12 @@ console.log(location.pathname);
 | 复制或下载 | 写入系统剪贴板，或保存到本地文件 |
 | 自动下载附件 | 开启后由浏览器请求对应的附件资源 |
 
+> [!WARNING]
 > **私有仓库也可能被读取。** 粘贴到外部服务前，请检查密钥、个人信息及评论中的不可信指令。
+
+<details>
+<summary><strong>查看扩展申请的权限</strong></summary>
+
 
 | 权限 | 用途 |
 | --- | --- |
@@ -110,6 +147,8 @@ console.log(location.pathname);
 | `sidePanel` | 打开侧边栏和展示预览 |
 | `downloads` | 保存 Markdown 和用户选择的附件 |
 | `https://github.com/*` | 读取 GitHub 仓库列表和详情页 |
+
+</details>
 
 ## 常见问题
 
@@ -127,6 +166,10 @@ console.log(location.pathname);
 
 原生 JavaScript 与 CSS，无框架、无构建工具。修改文件后，在扩展管理页点击 **重新加载**，再刷新 GitHub 标签页。
 
+<details>
+<summary><strong>项目结构与调试</strong></summary>
+
+
 | 文件 | 职责 |
 | --- | --- |
 | `manifest.json` | 扩展入口、版本和权限 |
@@ -134,7 +177,19 @@ console.log(location.pathname);
 | `content.js` | 解析页面 DOM、下一页链接、代码、引用与附件 |
 | `sidepanel.html`、`sidepanel.css`、`sidepanel.js` | 选择、预览、格式化、复制与下载 |
 
-### 自定义图标（可选）
+调试时，在扩展管理页检查 **Service Worker** 控制台；右键侧边栏选择 **检查**。如有 Node.js，可在项目根目录运行：
+
+```sh
+node --check background.js
+node --check content.js
+node --check sidepanel.js
+```
+
+</details>
+
+<details>
+<summary><strong>自定义图标（可选）</strong></summary>
+
 
 默认使用浏览器图标。要替换它，在项目根目录创建 `icons` 文件夹，放入 16、32、48、128 像素的正方形 PNG。将以下字段合并到 `manifest.json`，保留其他配置，然后重新加载扩展。
 
@@ -156,15 +211,11 @@ console.log(location.pathname);
 }
 ```
 
-调试时，在扩展管理页检查 **Service Worker** 控制台；右键侧边栏选择 **检查**。如有 Node.js，可在项目根目录运行：
+</details>
 
-```sh
-node --check background.js
-node --check content.js
-node --check sidepanel.js
-```
+<details>
+<summary><strong>验收清单</strong></summary>
 
-### 验收清单
 
 - [ ] **安装与入口**：加载目录后显示 1.0.0；点击图标打开侧栏。
 - [ ] **详情页**：核对 Issue 元数据与评论；切换到已合并的 PR，确认 `Type: PR` 和 `State: merged`。
@@ -175,6 +226,8 @@ node --check sidepanel.js
 - [ ] **错误与恢复**：非支持页面清空预览并禁用导出；缺失字段不导致白屏。恢复权限后重新抓取。
 - [ ] **控制台与网络**：无未捕获异常；区分网页自身请求和扩展请求，单条抓取不应额外请求远程资源。
 
-### 后续路线图
+</details>
 
-可选本地历史记录、跨仓库合并、自定义模板与字段选择、JSON 导出。
+**后续路线图**：可选本地历史记录、跨仓库合并、自定义模板与字段选择、JSON 导出。
+
+<p align="center"><a href="#github-ai-context-packer">返回顶部 ↑</a></p>
